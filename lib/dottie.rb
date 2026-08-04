@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'dottie/methods'
 require 'dottie/freckle'
 require 'dottie/helper'
@@ -235,7 +237,7 @@ module Dottie
   # Builds a Dottie key from an Array of strings and integers.
   
   def self.build_key(parts)
-    key = ''
+    key = String.new('')
     parts.each_with_index do |part, i|
       case part
       when String

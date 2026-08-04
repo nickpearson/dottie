@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 ##
 # Creates a new Dottie::Freckle from a standard Hash or Array.
 
