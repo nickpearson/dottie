@@ -98,7 +98,8 @@ module Dottie
       # look for the key if this is the last key part
       if i == key_parts.size - 1
         if obj.is_a?(Array) && k.is_a?(Integer)
-          return obj.size > k
+          size = obj.size
+          return k >= -size && k < size
         elsif obj.is_a?(Hash)
           return obj.has_key?(k)
         else

@@ -186,6 +186,10 @@ describe Dottie do
     it "does not find a missing Dottie key (outside Array bounds)" do
       expect(Dottie.has_key?(hash, 'c.d[4]')).to be false
     end
+    it "checks the lower bound for negative Array indexes" do
+      expect(Dottie.has_key?(hash, 'c.d[-3]')).to be true
+      expect(Dottie.has_key?(hash, 'c.d[-4]')).to be false
+    end
     it "does not find a missing Dottie key (no part exists)" do
       expect(Dottie.has_key?(hash, 'x.y')).to be false
     end
@@ -210,6 +214,9 @@ describe Dottie do
       it 'raises on a missing Dottie key' do
         expect{ Dottie.fetch(hash, 'x.y') }.to raise_error KeyError
       end
+      it 'raises for a negative index before the first element' do
+        expect{ Dottie.fetch(hash, 'c.d[-4]') }.to raise_error KeyError
+      end
     end
     
     context 'with default' do
@@ -225,6 +232,10 @@ describe Dottie do
       it 'returns a default for a missing Dottie key' do
         expect(Dottie.fetch(hash, 'x', 'z')).to eq 'z'
       end
+      it 'uses the default for an empty Array but keeps a nil last element' do
+        expect(Dottie.fetch({ 'a' => [] }, 'a[last]', 'z')).to eq 'z'
+        expect(Dottie.fetch({ 'a' => [nil] }, 'a[last]', 'z')).to be_nil
+      end
     end
     
     context 'with block' do
@@ -239,6 +250,9 @@ describe Dottie do
       end
       it 'yields to a block for a missing Dottie key' do
         expect(Dottie.fetch(hash, 'x.y'){ |key| key.upcase }).to eq 'X.Y'
+      end
+      it 'yields the original key for an out-of-bounds negative index' do
+        expect(Dottie.fetch(hash, 'c.d[-4]'){ |key| key }).to eq 'c.d[-4]'
       end
     end
     
